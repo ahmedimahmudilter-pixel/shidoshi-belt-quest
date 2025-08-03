@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shidoshi Belt Quest</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to right, #ffe0b2, #fffde7);
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #d84315;
+      font-size: 3em;
+      margin-bottom: 0.2em;
+    }
+    p {
+      font-size: 1.2em;
+    }
+    .mission-btn {
+      background-color: #ff7043;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 20px auto;
+      display: block;
+    }
+    .belt-list {
+      list-style: none;
+      padding: 0;
+    }
+    .belt-list li {
+      padding: 5px;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Shidoshi Belt Quest 🥋</h1>
+  <p>Sammle die absurdesten Gürtel aller Zeiten! Starte eine Mission und finde heraus, welchen Gürtel du bekommst.</p>
+  <button class="mission-btn" onclick="startMission()">Mission starten 🎯</button>
+  <h2>Gesammelte Gürtel:</h2>
+  <ul class="belt-list" id="beltList"></ul>
+
+  <script>
+    const belts = [
+      "Regenbogengürtel 🌈",
+      "Tarnkappen-Hosengürtel 🕵️‍♂️",
+      "Ultra-Mega-Galaxie-Gürtel 🚀",
+      "Gürtel des inneren Lachens 😂",
+      "Sushi-Kampfgürtel 🍣",
+      "Einfach nur ein alter Schnürsenkel 🥾",
+      "Gürtel der ewigen Unordnung 🔄",
+      "Goldenes Einhorn-Gürtel 🦄",
+      "Der unsichtbare Gürtel (du siehst ihn nicht) 👻"
+    ];
+
+    let collected = [];
+
+    function startMission() {
+      const newBelt = belts[Math.floor(Math.random() * belts.length)];
+      if (!collected.includes(newBelt)) {
+        collected.push(newBelt);
+        const li = document.createElement("li");
+        li.textContent = newBelt;
+        document.getElementById("beltList").appendChild(li);
+      } else {
+        alert("Mission fehlgeschlagen... du hast diesen Gürtel bereits! 😅");
+      }
+    }
+  </script>
+</body>
+</html>
